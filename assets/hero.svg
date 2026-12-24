@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="发生学叙事工作流：提问、骨架、一章、卡片、验收">
+  <rect width="1200" height="440" fill="#ffffff"/>
+
+  <g font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="64" y="72" font-size="27" font-weight="600" fill="#111111">发生学叙事 · Narrative Knowledge Builder</text>
+    <text x="64" y="104" font-size="15" fill="#666666">一个问题 → 一条时间线 → 一章故事 → 一张卡片 → 一次验收</text>
+
+    <!-- 1 -->
+    <g>
+      <rect x="64" y="140" width="196" height="176" rx="12" fill="#f7f7f5" stroke="#e3e3df"/>
+      <text x="88" y="180" font-size="13" fill="#8a8a85">01</text>
+      <text x="88" y="210" font-size="18" font-weight="600" fill="#111111">提问</text>
+      <text x="88" y="240" font-size="13" fill="#555555">"讲讲 TCP 是怎么来的"</text>
+      <text x="88" y="264" font-size="13" fill="#555555">先定范围与深度档位</text>
+      <text x="88" y="288" font-size="13" fill="#555555">不假设你已懂</text>
+    </g>
+
+    <!-- arrow -->
+    <path d="M266 228 h20" stroke="#c9c9c4" stroke-width="1.5"/>
+    <path d="M286 224 l6 4 -6 4" fill="#c9c9c4"/>
+
+    <!-- 2 -->
+    <g>
+      <rect x="292" y="140" width="196" height="176" rx="12" fill="#f7f7f5" stroke="#e3e3df"/>
+      <text x="316" y="180" font-size="13" fill="#8a8a85">02</text>
+      <text x="316" y="210" font-size="18" font-weight="600" fill="#111111">骨架</text>
+      <text x="316" y="240" font-size="13" fill="#555555">问题链 Q1–Q12</text>
+      <text x="316" y="264" font-size="13" fill="#555555">时间线 12 个节点</text>
+      <text x="316" y="288" font-size="13" fill="#555555">先给你确认，再开讲</text>
+    </g>
+
+    <path d="M494 228 h20" stroke="#c9c9c4" stroke-width="1.5"/>
+    <path d="M514 224 l6 4 -6 4" fill="#c9c9c4"/>
+
+    <!-- 3 -->
+    <g>
+      <rect x="520" y="140" width="196" height="176" rx="12" fill="#f7f7f5" stroke="#e3e3df"/>
+      <text x="544" y="180" font-size="13" fill="#8a8a85">03</text>
+      <text x="544" y="210" font-size="18" font-weight="600" fill="#111111">一章</text>
+      <text x="544" y="240" font-size="13" fill="#555555">五拍故事，写成小说</text>
+      <text x="544" y="264" font-size="13" fill="#555555">故事里做完一次推导</text>
+      <text x="544" y="288" font-size="13" fill="#555555">三处先猜后看</text>
+    </g>
+
+    <path d="M722 228 h20" stroke="#c9c9c4" stroke-width="1.5"/>
+    <path d="M742 224 l6 4 -6 4" fill="#c9c9c4"/>
+
+    <!-- 4 -->
+    <g>
+      <rect x="748" y="140" width="196" height="176" rx="12" fill="#f7f7f5" stroke="#e3e3df"/>
+      <text x="772" y="180" font-size="13" fill="#8a8a85">04</text>
+      <text x="772" y="210" font-size="18" font-weight="600" fill="#111111">卡片</text>
+      <text x="772" y="240" font-size="13" fill="#555555">18 个字段，双链互连</text>
+      <text x="772" y="264" font-size="13" fill="#555555">知识深潜 D1–D8</text>
+      <text x="772" y="288" font-size="13" fill="#555555">写进你的 Obsidian</text>
+    </g>
+
+    <path d="M950 228 h20" stroke="#c9c9c4" stroke-width="1.5"/>
+    <path d="M970 224 l6 4 -6 4" fill="#c9c9c4"/>
+
+    <!-- 5 -->
+    <g>
+      <rect x="976" y="140" width="196" height="176" rx="12" fill="#eef4f1" stroke="#cfe0d8"/>
+      <text x="1000" y="180" font-size="13" fill="#5f7d72">05</text>
+      <text x="1000" y="210" font-size="18" font-weight="600" fill="#1f4a3c">验收</text>
+      <text x="1000" y="240" font-size="13" fill="#3f5c52">validate_cards.py</text>
+      <text x="1000" y="264" font-size="13" fill="#3f5c52">密度 · 检索点 · 覆盖度</text>
+      <text x="1000" y="288" font-size="13" fill="#3f5c52">0 error 才算这一章完成</text>
+    </g>
+
+    <text x="64" y="368" font-size="13" fill="#8a8a85">留痕：SKILL.md（路由）· references/params.md（数值唯一源）· templates/（空壳）· scripts/（两道门禁）</text>
+    <text x="64" y="396" font-size="13" fill="#8a8a85">依据：维柯《新科学》· 皮亚杰发生认识论 · 维果茨基最近发展区 · 布鲁纳两种思维模式 · 检索练习与专家逆转</text>
+  </g>
+</svg>
