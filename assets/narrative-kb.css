@@ -1,0 +1,103 @@
+/* narrative-kb.css — 叙事知识卡片阅读视图美化（对标 Obsidian CSS Snippets 合集 / Minimal 风格） */
+/* 安装：复制到知识库 .obsidian/snippets/narrative-kb.css，设置 → 外观 → CSS 片段 里启用。
+   兼容默认主题与常见社区主题；全部使用主题 CSS 变量，无硬编码颜色。 */
+
+/* ---------- 1. 叙事卡片结构 ---------- */
+/* 卡片正文首屏：一句话概括做成醒目引言 */
+.narrative-card .markdown-preview-view > p:first-of-type,
+div[data-path*="知识点"] .markdown-preview-view > p:first-of-type {
+  font-size: 1.06em;
+  color: var(--text-normal);
+  padding-left: 0.85em;
+  border-left: 3px solid var(--interactive-accent);
+}
+
+/* ---------- 2. Callout 卡片（知识锚点 / 动手任务 / 先猜后看） ---------- */
+.callout {
+  border-radius: 10px;
+  border-width: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.callout-title {
+  font-weight: 600;
+}
+/* 知识锚点表 + 动手任务：紧凑、不喧宾夺主 */
+.callout[data-callout="summary"] .callout-content,
+.callout[data-callout="example"] .callout-content {
+  font-size: 0.95em;
+}
+/* 先猜后看：可折叠 question 卡片，默认收起答案 */
+.callout[data-callout="question"] {
+  border-left: 3px solid var(--color-orange);
+}
+.callout[data-callout="question"] .callout-title {
+  color: var(--color-orange);
+}
+
+/* ---------- 3. 表格（知识锚点 4 行紧凑表 / 进度状态表） ---------- */
+.markdown-preview-view table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.93em;
+}
+.markdown-preview-view th {
+  background-color: var(--background-modifier-hover);
+  font-weight: 600;
+}
+.markdown-preview-view td,
+.markdown-preview-view th {
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 6px 10px;
+}
+.markdown-preview-view tr:last-child td {
+  border-bottom: none;
+}
+/* 斑马纹 */
+.markdown-preview-view tbody tr:nth-child(even) {
+  background-color: var(--background-primary-alt);
+}
+
+/* ---------- 4. 代码块（可跑 demo） ---------- */
+.markdown-preview-view pre {
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  font-size: 0.9em;
+}
+.markdown-preview-view code {
+  font-family: var(--font-monospace);
+}
+
+/* ---------- 5. 标题层级（信息性、易扫读） ---------- */
+.markdown-preview-view h1 {
+  border-bottom: 2px solid var(--interactive-accent);
+  padding-bottom: 6px;
+  margin-top: 0.6em;
+}
+.markdown-preview-view h2 {
+  margin-top: 1.4em;
+}
+/* 六步小节 ①②③④⑤⑥ 与 K1-K4 锚点小节：用色块区分 */
+.markdown-preview-view h3 {
+  color: var(--text-normal);
+  font-size: 1.02em;
+}
+
+/* ---------- 6. Mermaid 时间线居中 + 缩放 ---------- */
+.markdown-preview-view .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 0.8em 0;
+}
+
+/* ---------- 7. 进度勾选表 ---------- */
+.markdown-preview-view ul.contains-task-list .task-list-item.is-checked {
+  color: var(--text-muted);
+}
+
+/* ---------- 8. 双链回链区（关联笔记） ---------- */
+.markdown-preview-view p:has(> a.internal-link) {
+  font-size: 0.95em;
+}
