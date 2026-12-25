@@ -425,27 +425,21 @@ def collect_files(root, theme, single):
     return sorted(base.rglob("*.md"))
 
 
-def _node_covers(label, fig, ach):
-    """判断总图节点是否被卡片覆盖。
+def _coverage_key(value):
+    """只归一化格式，不推断人物、成果的别名或近义词。"""
+    import unicodedata
+    value = unicodedata.normalize("NFKC", value or "").casefold()
+    value = value.translate(str.maketrans({"−": "-", "–": "-", "—": "-"}))
+    return " ".join(value.split())
 
-    匹配策略（解决"卡片字段长于/短于 label、带分隔符差异"导致的误报）：
-    1. 双向子串：字段含 label 或 label 含字段；
-    2. 人物名优先：label 中的 token 命中 figure（人物名）即算覆盖；
-    3. 字段 token 共现：label tokens 中命中 figure+achievement 的 ≥min(2, len(tokens)) 个。
-    """
-    for s in (fig, ach):
-        if s and (s in label or label in s):
-            return True
-    tokens = [t for t in re.split(r"[·\s\-×]+", label) if len(t) >= 2]
-    if not tokens:
-        return False
-    text = (fig or "") + (ach or "")
-    if fig:
-        for t in tokens:
-            if t in fig:
-                return True
-    hits = sum(1 for t in tokens if t in text)
-    return hits >= min(2, len(tokens))
+
+def _node_covers(label, fig, ach, node_year, card_year):
+    """只有人物、成果与年份都一致才算覆盖；不确定的卡片留待复核。"""
+    # 时间线模板使用「人物 · 成果」。保留成果中的后续分隔符。
+    person, sep, achievement = label.partition("·")
+    expected = tuple(map(_coverage_key, (person, achievement, node_year)))
+    actual = tuple(map(_coverage_key, (fig, ach, card_year)))
+    return bool(sep and all(expected) and expected == actual)
 
 
 def run_coverage(root, theme, require_full):
@@ -481,12 +475,13 @@ def run_coverage(root, theme, require_full):
                     "file": p.stem,
                     "figure": meta.get("figure", ""),
                     "achievement": meta.get("achievement", ""),
+                    "year": meta.get("year", ""),
                 })
     covered, uncovered = [], []
     for n in nodes:
         hit = False
         for c in cards:
-            if _node_covers(n["label"], c["figure"], c["achievement"]):
+            if _node_covers(n["label"], c["figure"], c["achievement"], n["year"], c["year"]):
                 hit = True
                 break
         (covered if hit else uncovered).append(n)
@@ -503,7 +498,9 @@ def run_coverage(root, theme, require_full):
         print("未覆盖节点（列入复习清单待补区）:")
         for n in uncovered:
             print(f"  - {n['year']} : {n['label']}")
-    return 1 if (require_full and uncovered) else 0
+    if not total:
+        print("未解析到时间线节点，无法确认覆盖完整。")
+    return 1 if (require_full and (uncovered or not total)) else 0
 
 
 def run_audit_pending(files, require_clean):
